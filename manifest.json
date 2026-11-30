@@ -1,0 +1,8 @@
+{
+  "version": "4.5.0",
+  "url": "https://github.com/987654356778ygfrt-blip/navi-macros-releases/releases/download/v4.5.0/Navi-Macros-Keyboard-Mouse.exe",
+  "sha256": "52eec5e34b324b6f44f0f9f9858d56d5148667b55db852570b1ff681a6f1c83b",
+  "notes": "Navi Macros 4.5.0 keyboard-and-mouse release. Includes four independent Instant Build binds, theme switching, performance settings, and signed-update verification primitives.",
+  "history": ["4.5.0"],
+  "signature": "0q0FtYPR4vAd/TeZk5MW9Sv/dpFuTxOFUwqxLTSMqeUXBjBBAii5+q4b9ZeVDv9QkXjaeszUSciPXj4C74tyBA=="
+}
