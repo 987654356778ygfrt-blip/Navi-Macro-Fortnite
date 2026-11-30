@@ -1,0 +1,40 @@
+name: Publish Navi Macros release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release repository
+        uses: actions/checkout@v4
+
+      - name: Verify release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f release-assets/Navi-Macros-Keyboard-Mouse.exe
+          expected="$(python3 -c 'import json; print(json.load(open("manifest.json"))["sha256"])')"
+          actual="$(sha256sum release-assets/Navi-Macros-Keyboard-Mouse.exe | cut -d' ' -f1)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "EXE SHA-256 does not match manifest.json"
+            exit 1
+          fi
+          cp manifest.json release-assets/manifest.json
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            release-assets/Navi-Macros-Keyboard-Mouse.exe \
+            release-assets/manifest.json \
+            --title "Navi Macros ${GITHUB_REF_NAME}" \
+            --notes-file RELEASE_NOTES_v4.5.0.md \
+            --verify-tag
